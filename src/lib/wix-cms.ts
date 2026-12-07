@@ -65,7 +65,48 @@ export type Cms = {
   projects: CmsProject[];
   /** Business details from the site_info collection, keyed by name (phone, email, addressLine1, quoteFormId, ...). */
   siteInfo: Record<string, string>;
+  /** Browser title and meta description per page, from the pages collection (keyed by pageKey). */
+  pageMeta: Record<string, { title?: string; description?: string }>;
 };
+
+/**
+ * The pages collection holds the main texts of the four top-level pages (home, about, projects,
+ * contact). Its fields override the matching page_blocks rows, so editing a page there shows live.
+ */
+const PAGE_SECTION_BLOCK: Record<string, string> = {
+  home: "services-section",
+  about: "who",
+  projects: "intro",
+  contact: "feature-section",
+};
+
+export function overlayPages(blocks: Map<string, Map<string, CmsBlock>>, pageRows: Row[]): Cms["pageMeta"] {
+  const meta: Cms["pageMeta"] = {};
+  const put = (page: string, key: string, fields: Record<string, unknown>) => {
+    const set: Data = {};
+    for (const [k, v] of Object.entries(fields)) {
+      const s = str(v);
+      if (s) set[k] = s;
+    }
+    if (Object.keys(set).length === 0) return;
+    if (!blocks.has(page)) blocks.set(page, new Map());
+    const pageBlocks = blocks.get(page)!;
+    pageBlocks.set(key, { ...(pageBlocks.get(key) ?? {}), ...set });
+  };
+  for (const r of pageRows) {
+    const d = r.data;
+    const page = str(d["pageKey"]);
+    if (!page) continue;
+    put(page, "hero", { title: d["heroTitle"], text: d["heroText"] });
+    put(page, "cta", { title: d["ctaTitle"], text: d["ctaText"] });
+    const section = PAGE_SECTION_BLOCK[page];
+    if (section) put(page, section, { title: d["sectionTitle"], text: d["sectionText"] });
+    const title = str(d["title"]);
+    const description = str(d["metaDescription"]);
+    meta[page] = { ...(title ? { title } : {}), ...(description ? { description } : {}) };
+  }
+  return meta;
+}
 
 /** One collection failing must not blank the whole site: it falls back to no rows (built-in defaults). */
 const safeQuery = (id: string): Promise<Row[]> =>
@@ -75,13 +116,14 @@ const safeQuery = (id: string): Promise<Row[]> =>
   });
 
 export async function loadCms(): Promise<Cms> {
-  const [media, blockRows, serviceRows, featureRows, projectRows, infoRows] = await Promise.all([
+  const [media, blockRows, serviceRows, featureRows, projectRows, infoRows, pageRows] = await Promise.all([
     safeQuery("site_media"),
     safeQuery("page_blocks"),
     safeQuery("services"),
     safeQuery("service_features"),
     safeQuery("projects"),
     safeQuery("site_info"),
+    safeQuery("pages"),
   ]);
 
   const siteInfo: Record<string, string> = {};
@@ -147,7 +189,9 @@ export async function loadCms(): Promise<Cms> {
     };
   });
 
-  return { blocks, services, features, projects, siteInfo };
+  const pageMeta = overlayPages(blocks, pageRows);
+
+  return { blocks, services, features, projects, siteInfo, pageMeta };
 }
 
 /**

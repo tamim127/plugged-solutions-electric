@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 
+import { CmsPageMeta } from "../components/site/CmsPageMeta";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 
@@ -96,6 +97,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <HeadContent />
+      <CmsPageMeta />
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">
