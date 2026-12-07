@@ -67,14 +67,21 @@ export type Cms = {
   siteInfo: Record<string, string>;
 };
 
+/** One collection failing must not blank the whole site: it falls back to no rows (built-in defaults). */
+const safeQuery = (id: string): Promise<Row[]> =>
+  queryCollection(id).catch((err: unknown) => {
+    console.error(err);
+    return [];
+  });
+
 export async function loadCms(): Promise<Cms> {
   const [media, blockRows, serviceRows, featureRows, projectRows, infoRows] = await Promise.all([
-    queryCollection("site_media"),
-    queryCollection("page_blocks"),
-    queryCollection("services"),
-    queryCollection("service_features"),
-    queryCollection("projects"),
-    queryCollection("site_info"),
+    safeQuery("site_media"),
+    safeQuery("page_blocks"),
+    safeQuery("services"),
+    safeQuery("service_features"),
+    safeQuery("projects"),
+    safeQuery("site_info"),
   ]);
 
   const siteInfo: Record<string, string> = {};

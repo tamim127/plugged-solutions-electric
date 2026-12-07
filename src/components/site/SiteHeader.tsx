@@ -2,8 +2,7 @@
 import { Building2, ChevronDown, ChevronRight, MapPin, Menu, X, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { logoSrc } from "@/data/site";
-import { serviceLinks } from "@/data/site";
-import { useContact } from "@/lib/use-cms";
+import { useContact, useServiceLinks } from "@/lib/use-cms";
 import { cn } from "@/lib/utils";
 import { CallButton, QuoteButton } from "./Buttons";
 
@@ -13,6 +12,7 @@ const navActive = "text-gold after:scale-x-100";
 
 export function SiteHeader() {
   const contact = useContact();
+  const serviceLinks = useServiceLinks();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);

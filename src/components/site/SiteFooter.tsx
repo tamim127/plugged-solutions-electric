@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Mail, Map, MapPin, Phone } from "lucide-react";
-import { logoSrc, serviceLinks } from "@/data/site";
-import { useContact } from "@/lib/use-cms";
+import { logoSrc } from "@/data/site";
+import { useContact, useServiceLinks } from "@/lib/use-cms";
 
 const linkCls =
   "group flex items-center gap-2 py-1 text-sm text-foreground/90 transition-all hover:translate-x-1 hover:text-gold";
 
 export function SiteFooter() {
   const contact = useContact();
+  const serviceLinks = useServiceLinks();
   return (
     <footer className="section-dark">
       <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1.2fr_1.3fr]">

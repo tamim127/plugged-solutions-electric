@@ -1,8 +1,8 @@
 import { Building2, ChevronsRight, CircleCheckBig, FileText, House, Info, Layers, Mail, MapPin, Phone, Send, User } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { serviceLinks, type ServiceSlug } from "@/data/site";
+import type { ServiceSlug } from "@/data/site";
 import { buildQuoteMailto, validateQuote, type QuoteErrors, type QuoteForm as QuoteValues } from "@/lib/quote";
-import { useContact, useQuoteFormId } from "@/lib/use-cms";
+import { useContact, useQuoteFormId, useServiceLinks } from "@/lib/use-cms";
 import { submitQuoteToWix } from "@/lib/wix-forms";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "./Sections";
@@ -61,6 +61,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function QuoteForm({ initialService }: { initialService?: ServiceSlug }) {
   const id = useId();
   const contact = useContact();
+  const serviceLinks = useServiceLinks();
   const formId = useQuoteFormId();
   const [values, setValues] = useState<QuoteValues>(() => emptyValues(initialService));
   const [errors, setErrors] = useState<QuoteErrors>({});
