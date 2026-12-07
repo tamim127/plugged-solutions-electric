@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { Eyebrow } from "./Sections";
 
 const inputCls =
-  "w-full rounded-md border border-ink/35 bg-white py-2.5 pl-10 pr-3 text-sm text-ink placeholder:text-ink/45 transition-shadow focus:border-gold-deep focus:outline-hidden focus:ring-3 focus:ring-gold/40";
+  "w-full rounded-md border border-ink/35 bg-white min-h-11 py-2.5 pl-10 pr-3 text-base sm:text-sm text-ink placeholder:text-ink/45 transition-shadow focus:border-gold-deep focus:outline-hidden focus:ring-3 focus:ring-gold/40";
 
 function Field({
   label,
@@ -175,7 +175,7 @@ export function QuoteForm({ initialService }: { initialService?: ServiceSlug }) 
                     <label
                       key={t}
                       className={cn(
-                        "flex cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-gold/15 has-focus-visible:ring-3 has-focus-visible:ring-gold/50",
+                        "flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2.5 text-base transition-colors sm:py-2 sm:text-sm hover:bg-gold/15 has-focus-visible:ring-3 has-focus-visible:ring-gold/50",
                         values.propertyType === t && "bg-gold/20 font-semibold",
                       )}
                     >

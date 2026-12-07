@@ -231,7 +231,7 @@ export function SiteHeader() {
                       <Link
                         to="/services/$slug"
                         params={{ slug: s.slug }}
-                        className="block rounded-lg px-3 py-2.5 text-sm text-foreground hover:bg-gold/10"
+                        className="block rounded-lg px-3 py-3 text-base text-foreground hover:bg-gold/10 sm:py-2.5 sm:text-sm"
                         activeProps={{ className: "text-gold" }}
                       >
                         {s.label}
