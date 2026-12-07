@@ -140,7 +140,7 @@ export function SiteHeader() {
               <div
                 style={{ left: menuLeft }}
                 className={cn(
-                  "absolute top-full w-80 pt-3 transition-[opacity,transform] duration-200",
+                  "absolute top-full w-80 pt-0 transition-[opacity,transform] duration-200",
                   servicesOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
                 )}
               >
