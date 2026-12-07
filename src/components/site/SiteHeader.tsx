@@ -21,8 +21,8 @@ export function SiteHeader() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const servicesBtnRef = useRef<HTMLButtonElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  // Horizontal centre of the Services button, measured against the main bar, so the menu
-  // can hang from the bottom of the bar instead of from the button.
+  // Left edge of the Services menu, measured against the main bar so the menu hangs from the
+  // bottom of the bar and is centred on the Services button (menu width: w-80 = 320px).
   const [menuLeft, setMenuLeft] = useState(0);
   const openServices = () => {
     const btn = servicesBtnRef.current;
@@ -30,7 +30,7 @@ export function SiteHeader() {
     if (btn && bar) {
       const b = btn.getBoundingClientRect();
       const r = bar.getBoundingClientRect();
-      setMenuLeft(b.left - r.left + b.width / 2);
+      setMenuLeft(b.left - r.left + b.width / 2 - 160);
     }
     setServicesOpen(true);
   };
@@ -140,7 +140,7 @@ export function SiteHeader() {
               <div
                 style={{ left: menuLeft }}
                 className={cn(
-                  "absolute top-full w-80 -translate-x-1/2 pt-3 transition-all duration-200",
+                  "absolute top-full w-80 pt-3 transition-[opacity,transform] duration-200",
                   servicesOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
                 )}
               >
