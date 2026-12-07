@@ -19,6 +19,21 @@ export function SiteHeader() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const servicesBtnRef = useRef<HTMLButtonElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  // Horizontal centre of the Services button, measured against the main bar, so the menu
+  // can hang from the bottom of the bar instead of from the button.
+  const [menuLeft, setMenuLeft] = useState(0);
+  const openServices = () => {
+    const btn = servicesBtnRef.current;
+    const bar = barRef.current;
+    if (btn && bar) {
+      const b = btn.getBoundingClientRect();
+      const r = bar.getBoundingClientRect();
+      setMenuLeft(b.left - r.left + b.width / 2);
+    }
+    setServicesOpen(true);
+  };
   const onServices = pathname.startsWith("/services");
 
   useEffect(() => {
@@ -79,8 +94,9 @@ export function SiteHeader() {
 
       {/* Main bar */}
       <div
+        ref={barRef}
         className={cn(
-          "section-dark border-b border-gold/60 transition-shadow duration-300",
+          "section-dark relative border-b border-gold/60 transition-shadow duration-300",
           scrolled && "shadow-[0_10px_30px_-12px_black]",
         )}
       >
@@ -107,23 +123,24 @@ export function SiteHeader() {
             </Link>
             <div
               ref={dropdownRef}
-              className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
+              onMouseEnter={openServices}
               onMouseLeave={() => setServicesOpen(false)}
             >
               <button
+                ref={servicesBtnRef}
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={servicesOpen}
-                onClick={() => setServicesOpen(true)}
+                onClick={openServices}
                 className={cn(navLink, "flex cursor-pointer items-center gap-1.5", onServices && navActive)}
               >
                 Services
                 <ChevronDown className={cn("size-4 transition-transform duration-300", servicesOpen && "rotate-180")} />
               </button>
               <div
+                style={{ left: menuLeft }}
                 className={cn(
-                  "absolute left-1/2 top-full w-80 -translate-x-1/2 pt-3 transition-all duration-200",
+                  "absolute top-full w-80 -translate-x-1/2 pt-3 transition-all duration-200",
                   servicesOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
                 )}
               >
